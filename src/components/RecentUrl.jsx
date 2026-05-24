@@ -18,7 +18,7 @@ const RecentUrl = () => {
 
   //copy url
   const handleCopy = async (shortUrl) => {
-    const shortenUrl = `${import.meta.env.VITE_REACT_SUBDOMAIN}/${shortUrl}`;
+    const shortenUrl = `${import.meta.env.VITE_REACT_FRONTEND_URL}/s/${shortUrl}`;
 
     try {
       await navigator.clipboard.writeText(
@@ -69,7 +69,7 @@ const RecentUrl = () => {
               </td>
 
               <td className="py-5 text-blue-400 cursor-pointer">
-                {import.meta.env.VITE_REACT_SUBDOMAIN}/{d.shortUrl}
+                {import.meta.env.VITE_REACT_FRONTEND_URL + "/s/" + `${d.shortUrl}`}
               </td>
 
               <td className="py-5">

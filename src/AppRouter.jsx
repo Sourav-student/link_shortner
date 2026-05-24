@@ -12,9 +12,12 @@ import ShortenUrlPage from './components/ShortenUrlPage';
 import ErrorPage from './components/ErrorPage';
 
 const AppRouter = () => {
+
+  const hideHeaderFooter = location.pathname.startsWith("/s");
+
   return (
     <>
-      <Header />
+      {!hideHeaderFooter && <Header />}
       <Toaster position='bottom-center' />
       <Routes>
         <Route path='/' element={<LandingPage />} />
@@ -22,9 +25,10 @@ const AppRouter = () => {
         <Route path='/register' element={<Register />} />
         <Route path='/login' element={<Login />} />
         <Route path='/dashboard' element={<Dashboard />} />
+        <Route path='/s/:url' element={<ShortenUrlPage />} />
         <Route path='*' element={<ErrorPage />} />
       </Routes>
-      <Footer />
+      { !hideHeaderFooter && <Footer /> }
     </>
   )
 }
@@ -34,7 +38,7 @@ export default AppRouter;
 export const SubDomainRouter = () => {
   return (
     <Routes>
-       <Route path='/:url' element={<ShortenUrlPage />} />
+      <Route path='/:url' element={<ShortenUrlPage />} />
     </Routes>
   )
 }
